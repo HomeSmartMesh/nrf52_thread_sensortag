@@ -63,6 +63,30 @@ It was seen in both start-up measurements and did not recur in the 30 min run,
 so it costs about as much as 50 reports once per attach. Its cause (likely
 Thread maintenance traffic after attaching) has not been analysed yet.
 
+### Supply voltage sweep (3.0 V → 1.7 V → 3.0 V)
+
+The supply was stepped down in 100 mV steps from 3.0 V to 1.7 V (the
+nRF52840's minimum supply voltage) and back up, 120 s per step, that is four
+reports per step. The reports were read from the Home Assistant history.
+
+| Observation | Result |
+|---|---|
+| Reports received | 112 of 112, none lost, at every step |
+| Resets / brownouts | none (no restart of the sequence, reset reason unchanged) |
+| Sensor values marked invalid | none, down to 1.7 V |
+| Temperature, humidity, pressure (MS8607) | unaffected by the supply voltage |
+| Light (VEML6030) | reads about 15–20 % high at 1.7–1.8 V (6.4 lx → 7.5 lx), normal again above 1.9 V; the VEML6030 is specified from 2.5 V |
+| Reported battery voltage | within 20 mV of the supply; lags one report, as specified (measured after the previous packet) |
+| Sleep current | 2.85 µA at 3.0 V, 2.75 µA at 1.7 V |
+| Average current | 5.3–6.8 µA at every step |
+| Low-battery binary sensor (default 20 %) | on at 2.5 V, off again at 2.6 V |
+| Battery level | 0 % at 2.0 V |
+
+The sensor therefore keeps working over the whole supply range of the
+nRF52840. A CR2032 is practically empty when its voltage under load falls
+below about 2.0 V, so the cell, not the electronics, ends the battery life.
+Below 1.9 V the light readings should not be trusted.
+
 ## Repeating the measurement
 
 ```sh
@@ -73,5 +97,11 @@ python tools/ppk_record.py --duration 1800 run.csv
 [`tools/ppk_record.py`](../tools/ppk_record.py) powers the sensor while it
 runs; the PPK2 switches its output off when the script ends. Flash the sensor
 first, disconnect the debugger, then start the script, which also performs the
-power cycle. See [tools/README.md](../tools/README.md#ppk_recordpy) for the
+power cycle. The voltage sweep above was recorded with:
+
+```sh
+python tools/ppk_record.py --sweep 3000:1700:100:120 --back sweep.csv
+```
+
+See [tools/README.md](../tools/README.md#ppk_recordpy) for the
 options.
