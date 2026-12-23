@@ -1,0 +1,23 @@
+{
+  "name": "Thread Sensor Tag (NCS v3.4.3)",
+  "image": "ghcr.io/nrfconnect/sdk-nrf-toolchain:v3.4.3",
+
+  // The repository is the west manifest; the SDK lives next to it in a
+  // named volume (fast, survives container rebuilds).
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workdir/sensortag,type=bind",
+  "workspaceFolder": "/workdir/sensortag",
+  "mounts": ["source=sensortag-ncs-v3.4.3,target=/workdir,type=volume"],
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-python.python",
+        "nordic-semiconductor.nrf-devicetree",
+        "nordic-semiconductor.nrf-kconfig"
+      ]
+    }
+  }
+}

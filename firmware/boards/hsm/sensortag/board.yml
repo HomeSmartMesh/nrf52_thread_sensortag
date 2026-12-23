@@ -1,0 +1,6 @@
+board:
+  name: sensortag
+  full_name: Thread Sensor Tag
+  vendor: hsm
+  socs:
+    - name: nrf52840

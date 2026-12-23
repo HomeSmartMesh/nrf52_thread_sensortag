@@ -1,0 +1,97 @@
+# Thread Sensor Tag application options
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Thread Sensor Tag"
+
+config SENSORTAG_INTERVAL_S
+	int "Measurement and report interval [s]"
+	default 30
+	range 5 3600
+
+config SENSORTAG_UDP_PORT
+	int "Collector UDP port (fixed destinations only)"
+	default 4141
+
+choice SENSORTAG_DEST
+	prompt "Report destination"
+	default SENSORTAG_DEST_DNSSD
+
+config SENSORTAG_DEST_DNSSD
+	bool "DNS-SD: resolve _sensortag._udp via the Border Router"
+	help
+	  The Home Assistant integration advertises _sensortag._udp via mDNS;
+	  the Border Router's discovery proxy makes it resolvable from Thread.
+	  Works when Home Assistant and the Border Router run on different hosts.
+
+config SENSORTAG_DEST_UNICAST
+	bool "Fixed unicast IPv6 address"
+
+config SENSORTAG_DEST_MULTICAST
+	bool "Realm-local multicast ff03::1 (collector on the Border Router host)"
+
+endchoice
+
+config SENSORTAG_DEST_ADDR
+	string "Fixed destination IPv6 address"
+	depends on SENSORTAG_DEST_UNICAST
+	default ""
+
+config SENSORTAG_RESOLVE_REFRESH_H
+	int "Re-resolve the collector every N hours"
+	depends on SENSORTAG_DEST_DNSSD
+	default 24
+
+config SENSORTAG_JOINER_PSKD
+	string "Fixed joiner PSKd (empty: derive a per-device PSKd)"
+	default ""
+	help
+	  Leave empty for production: every device then uses its own PSKd
+	  derived from FICR.ER; tools/provision.py prints it. A fixed value is
+	  identical on all devices and meant for development only.
+
+config SENSORTAG_PSKD_LENGTH
+	int "Length of the derived PSKd"
+	default 8
+	range 6 12
+
+config SENSORTAG_JOIN_ATTEMPTS
+	int "Joiner attempts per join window"
+	default 3
+	range 1 10
+
+config SENSORTAG_JOIN_RETRY_S
+	int "Delay before the 2nd join attempt [s] (x5 for every further one)"
+	default 60
+
+config SENSORTAG_DETACH_GIVEUP_MIN
+	int "Switch the radio off after this long without parent [min]"
+	default 60
+
+config SENSORTAG_BACKOFF_MIN_MIN
+	int "First radio-off backoff [min]"
+	default 15
+
+config SENSORTAG_BACKOFF_MAX_MIN
+	int "Maximum radio-off backoff [min]"
+	default 120
+
+config SENSORTAG_POWERON_SETTLE_S
+	int "Wait after power-on/brownout before using the radio [s]"
+	default 10
+
+config SENSORTAG_WDT_TIMEOUT_S
+	int "Watchdog timeout [s]"
+	default 120
+	range 10 3600
+
+config SENSORTAG_LED_FEEDBACK
+	bool "Short LED blinks on events (button, join, attach)"
+	default y
+
+module = SENSORTAG
+module-str = sensortag
+source "subsys/logging/Kconfig.template.log_config"
+
+endmenu
+
+source "Kconfig.zephyr"
