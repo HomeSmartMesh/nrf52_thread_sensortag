@@ -20,6 +20,8 @@ Alternatively, the firmware can be configured with a fixed destination: a unicas
 
 ## Power design
 
+Measured results: [power-measurements.md](power-measurements.md).
+
 | Decision | Rationale |
 |---|---|
 | Raw UDP instead of Matter | Matter needs session-level encryption for every report, an acknowledgement (MRP) and an active-mode window with fast polling. A single UDP packet without a response costs a fraction of that. |

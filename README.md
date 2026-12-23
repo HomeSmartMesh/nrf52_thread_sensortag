@@ -61,7 +61,7 @@ Then:
 ├── custom_components/thread_sensortag/   Home Assistant integration (at the root for HACS)
 ├── tools/                                helper scripts
 ├── tests/                                pytest (protocol, integration)
-├── docs/                                 architecture, development
+├── docs/                                 architecture, development, power measurements
 ├── zephyr/module.yml                     makes the board visible to Zephyr
 ├── PROTOCOL.md                           UDP packet format v1
 └── hacs.json                             HACS metadata
@@ -71,6 +71,7 @@ Then:
 
 - [docs/architecture.md](docs/architecture.md): system design, power design, connection logic, network
 - [docs/development.md](docs/development.md): toolchain, dev container, tests
+- [docs/power-measurements.md](docs/power-measurements.md): measured current consumption and battery life
 - [PROTOCOL.md](PROTOCOL.md): packet format and test vectors
 
 The firmware and the integration replace the firmware samples from `sdk-hsm-sensortag` and the `thread-sensor-tag-home-assistant-plugin` add-on (udp2mqtt). The previous state of this repository, including the original firmware samples, is available under the tag [`v1-legacy`](https://github.com/HomeSmartMesh/nrf52_thread_sensortag/tree/v1-legacy).

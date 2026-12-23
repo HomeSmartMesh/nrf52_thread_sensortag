@@ -1,6 +1,6 @@
 # Tools
 
-Both scripts require Python ≥ 3.10 and are run from the repository root.
+The scripts require Python ≥ 3.10 and are run from the repository root.
 
 ## `provision.py`
 
@@ -55,3 +55,25 @@ listening on UDP [::]:4141
 The second line appears only with `--raw`. Set flags are appended as `BUTTON`, `FIRST` or `LEGACY`.
 
 Invalid packets are shown as `invalid packet (...)`.
+
+## `ppk_record.py`
+
+Records the sensor's current with a Nordic Power Profiler Kit II (PPK2) in source meter mode and writes one CSV line per second (supply voltage, average, minimum and maximum current). Results and method: [docs/power-measurements.md](../docs/power-measurements.md).
+
+**Requirements:** `ppk2-api` (`pip install -r requirements-dev.txt`). Connect VOUT and GND of the PPK2 to the battery contacts, with the battery removed. The PPK2 powers the sensor only while the script runs, so each run starts with a power cycle. Disconnect the debugger before measuring.
+
+```sh
+python tools/ppk_record.py --duration 1800 run.csv
+python tools/ppk_record.py --sweep 3000:1700:100:120 --back sweep.csv
+```
+
+| Option | Meaning |
+|---|---|
+| `--port PORT` | PPK2 serial port (default: first PPK2 found) |
+| `--voltage MV` | supply voltage in mV (default 3000) |
+| `--duration S` | recording time without `--sweep` (default 120 s) |
+| `--sweep START:STOP:STEP:HOLD` | step the supply from START to STOP mV in STEP mV, HOLD s per step |
+| `--settle S` | time at `--voltage` before the sweep starts (default 120 s), so the sensor can attach |
+| `--back` | step back up to START after reaching STOP |
+
+Stop early with Ctrl+C; the output is switched off.
