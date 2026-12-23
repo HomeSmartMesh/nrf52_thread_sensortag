@@ -82,10 +82,36 @@ reports per step. The reports were read from the Home Assistant history.
 | Low-battery binary sensor (default 20 %) | on at 2.5 V, off again at 2.6 V |
 | Battery level | 0 % at 2.0 V |
 
-The sensor therefore keeps working over the whole supply range of the
-nRF52840. A CR2032 is practically empty when its voltage under load falls
+The sensor therefore keeps working over the whole specified supply range of
+the nRF52840. A CR2032 is practically empty when its voltage under load falls
 below about 2.0 V, so the cell, not the electronics, ends the battery life.
 Below 1.9 V the light readings should not be trusted.
+
+### Below the specified range (1.75 V → 1.4 V → 1.75 V)
+
+A second sweep went below the nRF52840's specified minimum in 50 mV steps,
+120 s per step.
+
+| Supply | Behavior |
+|---|---|
+| 1.75–1.65 V | normal: reports every 30 s, all values valid, 2.8 µA sleep |
+| 1.60 V | sleeps normally (2.8 µA) until the next measurement, then resets (brownout) at the start of the report, before transmitting |
+| 1.60–1.40 V | stays in reset; the board draws a constant 0.39–0.46 mA, no radio activity |
+| back to 1.65 V | restarts by itself: reset reason power-on, 10 s pause, attach, reports resume within 20 s |
+
+The effective brownout threshold is therefore between 1.60 V and 1.65 V under
+load. Two side effects:
+
+- While the nRF52840 is held in reset, the board draws about 150 times its
+  sleep current. A source that sits just below the threshold, such as a weak
+  harvester charging a capacitor connected directly to the sensor, would be
+  drained instead of recovering. Supply the sensor through an output that
+  switches off below a threshold with hysteresis (for example the regulated
+  outputs of an energy-harvesting PMIC), not directly from the storage
+  element.
+- At 1.65 V the current during the power-on pause was 33 µA instead of 3 µA,
+  and the first light reading after the restart was about half the true value.
+  Neither occurs at the specified supply voltages.
 
 ## Repeating the measurement
 
