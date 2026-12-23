@@ -12,7 +12,7 @@ measurement. The design decisions behind these numbers are described in
 | Average current, 30 s report interval | **5.5 µA** | < 8 µA |
 | Peak current (radio TX) | 24 mA | – |
 | Charge per radio event | 19–142 µC, median 74 µC | – |
-| Estimated life on a CR2032 (≈ 220 mAh) | about 4.5 years, without self-discharge | – |
+| Estimated life on a CR2032 | 3–4 years indoors, see [Battery life](#battery-life) | – |
 
 Firmware: release build (no logging), nRF Connect SDK v3.4.3, default
 configuration (30 s interval, poll period 236 s, TX power 0 dBm).
@@ -112,6 +112,26 @@ load. Two side effects:
 - At 1.65 V the current during the power-on pause was 33 µA instead of 3 µA,
   and the first light reading after the restart was about half the true value.
   Neither occurs at the specified supply voltages.
+
+## Battery life
+
+Dividing the nominal capacity of a CR2032 (about 220 mAh) by the measured
+average of 5.5 µA gives 4.5 years. That is an upper bound; a real cell
+delivers less:
+
+| Factor | Effect |
+|---|---|
+| Pulse load | The nominal capacity applies to a small continuous load (about 0.2 mA to 2.0 V). The sensor draws 24 mA pulses while transmitting. The cell's internal resistance (about 10–30 Ω when new, rising towards the end of life) makes the voltage drop by several hundred millivolts during a pulse, partly buffered by the board's capacitors. The sensor resets once the voltage under load falls below about 1.6 V, which happens while the cell still has some charge left. |
+| Temperature | Below 0 °C the internal resistance rises strongly, so the pulse voltage drops are larger. |
+| Radio link | Measured with the best link quality to the parent. A weaker link means retransmissions and more charge per report. |
+| Network outages | Without a parent, the sensor retries attaching with increasing backoff (up to 2 h). Each attempt costs a few millicoulombs. A long border router outage raises the average current while it lasts. |
+| Self-discharge | About 1 % per year for lithium coin cells; negligible. |
+
+Assuming 180–200 mAh usable capacity and a 10 % margin for attach events and
+retransmissions, the expected life is **3–4 years indoors** and rather 2–3
+years outdoors in the cold. The reported battery voltage is measured right
+after a transmission, so it shows the voltage under load; comparing it with
+the cell's open-circuit voltage shows how much the pulses pull it down.
 
 ## Repeating the measurement
 
