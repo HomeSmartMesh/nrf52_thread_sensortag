@@ -345,6 +345,12 @@ int main(void)
 		LOG_ERR("settings: %d", err);
 	}
 
+	/*
+	 * Before conn_init(): enabling the OpenThread interface keeps the radio
+	 * in receive mode (about 6 mA) until Thread is started.
+	 */
+	boot_delay();
+
 	err = conn_init();
 	if (err) {
 		LOG_ERR("conn_init: %d", err);
@@ -355,7 +361,6 @@ int main(void)
 		LOG_ERR("report_init: %d", err);
 	}
 
-	boot_delay();
 	(void)power_wdt_start();
 
 	state = ST_ATTACHING;
