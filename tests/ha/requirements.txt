@@ -1,0 +1,2 @@
+# Home Assistant test harness (needs Python >= 3.13)
+pytest-homeassistant-custom-component

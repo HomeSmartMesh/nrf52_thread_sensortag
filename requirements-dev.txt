@@ -1,0 +1,3 @@
+# Protocol tests and tools (tests/test_protocol.py, tools/udp_listen.py --advertise)
+pytest
+zeroconf
