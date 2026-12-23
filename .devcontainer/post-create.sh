@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Runs once after the dev container is created: fetches NCS into /workdir
 # and installs the Python test dependencies.
 set -euo pipefail

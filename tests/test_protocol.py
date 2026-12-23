@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Decoder tests against the test vectors in PROTOCOL.md."""
 
 import re

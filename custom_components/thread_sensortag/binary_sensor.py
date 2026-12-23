@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Low battery binary sensor."""
 
 from __future__ import annotations

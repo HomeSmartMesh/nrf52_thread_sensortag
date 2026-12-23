@@ -83,4 +83,4 @@ Support, feedback and discussions: <https://github.com/orgs/HomeSmartMesh/discus
 
 ## License
 
-See [LICENSE](LICENSE). Source files that carry their own `SPDX-License-Identifier` header are licensed as stated there.
+Apache License 2.0, see [LICENSE](LICENSE). This covers the hardware design, the firmware, the Home Assistant integration and the tooling.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Protocol tests and tools (tests/test_protocol.py, tools/udp_listen.py --advertise)
 pytest
 zeroconf

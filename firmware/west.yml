@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # West manifest for the Thread Sensor Tag firmware (workspace application, "T2").
 # The repository is cloned as sensortag/ inside the west topdir:
 #

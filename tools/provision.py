@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Print device ID and joiner PSKd of a connected sensor tag.
 
 Reads FICR.DEVICEID and FICR.ER over SWD with nrfjprog (J-Link) and derives

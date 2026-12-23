@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Decoder for the Thread Sensor Tag UDP report protocol.
 
 Pure Python without Home Assistant imports, so it can be used by the

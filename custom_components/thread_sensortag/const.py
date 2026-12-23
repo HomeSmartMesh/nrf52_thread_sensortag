@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Constants for the Thread Sensor Tag integration."""
 
 from __future__ import annotations

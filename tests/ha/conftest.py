@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Fixtures for the Home Assistant integration tests."""
 
 from unittest.mock import AsyncMock, MagicMock, patch

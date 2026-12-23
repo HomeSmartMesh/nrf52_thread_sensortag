@@ -8,7 +8,7 @@
     (title "Thread Sensor Tag")
     (date "2021-02-08")
     (rev "0.1")
-    (comment 1 "Licence: MIT")
+    (comment 1 "License: Apache-2.0")
   )
 
   (lib_symbols

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Config flow, discovery and entities of the thread_sensortag integration."""
 
 from datetime import timedelta

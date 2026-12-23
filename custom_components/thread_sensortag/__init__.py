@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Thread Sensor Tag integration.
 
 Two kinds of config entries:

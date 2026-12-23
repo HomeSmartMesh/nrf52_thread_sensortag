@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Make the pure protocol module importable without Home Assistant."""
 
 import importlib.util

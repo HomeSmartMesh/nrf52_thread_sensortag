@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 {
   "name": "Thread Sensor Tag (NCS v3.4.3)",
   "image": "ghcr.io/nrfconnect/sdk-nrf-toolchain:v3.4.3",
