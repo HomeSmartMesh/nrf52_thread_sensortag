@@ -21,6 +21,7 @@ jobs:
         fetch-depth: '0'
 
     - name: Run KiBot
+      working-directory: hardware
       run: |
         kibot -b "nrf52-sensor-tag.kicad_pcb" -vvvv
       
@@ -28,4 +29,4 @@ jobs:
       uses: actions/upload-artifact@v3
       with:
         name: Automatic_outputs
-        path: Generated
+        path: hardware/Generated
