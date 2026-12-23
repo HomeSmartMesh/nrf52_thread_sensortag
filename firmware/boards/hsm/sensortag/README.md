@@ -1,6 +1,6 @@
 # Board `sensortag/nrf52840`
 
-Zephyr board definition (hardware model v2) for the Thread Sensor Tag with the Minew MS88SF2 module (nRF52840). Zephyr finds the board via [`zephyr/module.yml`](../../../zephyr/module.yml) (`board_root: .`).
+Zephyr board definition (hardware model v2) for the Thread Sensor Tag with the Minew MS88SF2 module (nRF52840). Zephyr finds the board via [`zephyr/module.yml`](../../../../zephyr/module.yml) (`board_root: firmware`).
 
 ## Pin assignment
 

@@ -1,12 +1,12 @@
 # Firmware
 
-Zephyr application for the Thread Sensor Tag, built with the nRF Connect SDK v3.4.3. Background on the design and the state machine is in [docs/architecture.md](../docs/architecture.md).
+Zephyr application for the Thread Sensor Tag, built with the nRF Connect SDK v3.4.3. Background on the design and the state machine is in [docs/architecture.md](../../docs/architecture.md).
 
 ## Features
 
 - Thread Minimal End Device running as a Sleepy End Device (OpenThread, Thread 1.4), commissioned as a joiner with a device-specific PSKd
 - Measurement every 30 s: MS8607 (temperature, humidity, pressure), VEML6030 (illuminance with automatic range selection), supply voltage via the SAADC
-- One UDP packet per measurement in the format defined in [PROTOCOL.md](../PROTOCOL.md)
+- One UDP packet per measurement in the format defined in [PROTOCOL.md](../../PROTOCOL.md)
 - Destination found via DNS-SD (`_sensortag._udp`), or configured as a fixed address
 - Limited join, attach and restart attempts, hardware watchdog, System OFF if commissioning fails
 
@@ -28,18 +28,18 @@ Zephyr application for the Thread Sensor Tag, built with the nRF Connect SDK v3.
 
 ## Building
 
-Run the commands in the west topdir (the folder that contains `sensortag/`) with the NCS toolchain loaded. Setting up the toolchain is described in [docs/development.md](../docs/development.md).
+Run the commands in the west topdir (the folder that contains `sensortag/`) with the NCS toolchain loaded. Setting up the toolchain is described in [docs/development.md](../../docs/development.md).
 
 Release, without logging:
 
 ```sh
-west build -b sensortag/nrf52840 -d build/release sensortag/app
+west build -b sensortag/nrf52840 -d build/release sensortag/firmware/app
 ```
 
 Debug, with log output via SEGGER RTT:
 
 ```sh
-west build -b sensortag/nrf52840 -d build/debug sensortag/app -- -DEXTRA_CONF_FILE=overlay-debug.conf
+west build -b sensortag/nrf52840 -d build/debug sensortag/firmware/app -- -DEXTRA_CONF_FILE=overlay-debug.conf
 ```
 
 In PowerShell, quote the argument (`'-DEXTRA_CONF_FILE=overlay-debug.conf'`). Otherwise PowerShell splits it at the dot and CMake cannot find the file.
@@ -49,7 +49,7 @@ Output: `build/release/app/zephyr/zephyr.hex`. The build uses sysbuild without a
 Options can be overridden at build time, for example:
 
 ```sh
-west build -b sensortag/nrf52840 -d build/release sensortag/app -- -DCONFIG_SENSORTAG_INTERVAL_S=60
+west build -b sensortag/nrf52840 -d build/release sensortag/firmware/app -- -DCONFIG_SENSORTAG_INTERVAL_S=60
 ```
 
 ## Flashing
@@ -75,7 +75,7 @@ The debug build's log output can be read with the J-Link RTT Viewer or `JLinkRTT
    python sensortag/tools/provision.py
    ```
 
-   The PSKd is derived from the chip ID and never changes. Details: [tools/README.md](../tools/README.md#provisionpy).
+   The PSKd is derived from the chip ID and never changes. Details: [tools/README.md](../../tools/README.md#provisionpy).
 2. Allow a joiner on the border router, for example on an OpenThread Border Router:
 
    ```sh
@@ -84,11 +84,11 @@ The debug build's log output can be read with the J-Link RTT Viewer or `JLinkRTT
    ```
 
 3. Insert the battery. Without a dataset, the firmware opens a join window with three attempts: immediately, after 60 s and after a further 300 s. A short button press starts the next attempt immediately.
-4. If the join succeeds, the LED blinks green twice. The sensor then appears in Home Assistant under "Discovered" ([integration](../custom_components/thread_sensortag/README.md)).
+4. If the join succeeds, the LED blinks green twice. The sensor then appears in Home Assistant under "Discovered" ([integration](../../custom_components/thread_sensortag/README.md)).
 
 If all three attempts fail, the LED blinks red three times and the chip enters System OFF. A button press wakes it up and opens a new join window.
 
-After the first power-on, the firmware waits 10 s before using the radio ([rationale](../docs/architecture.md#connection-logic)).
+After the first power-on, the firmware waits 10 s before using the radio ([rationale](../../docs/architecture.md#connection-logic)).
 
 Afterwards, close the join window on the border router with `sudo ot-ctl commissioner stop`.
 
