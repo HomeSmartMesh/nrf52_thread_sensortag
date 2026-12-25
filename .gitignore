@@ -26,3 +26,17 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+
+# KiCad backups and generated manufacturing output
+*-backups/
+production/
+Generated/
+
+# Firmware build output (west build -d build/...)
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-ha/

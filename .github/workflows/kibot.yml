@@ -4,7 +4,16 @@
 
 
 name: "KiBot CI"
-on: [push, pull_request] 
+on:
+  push:
+    paths:
+      - 'hardware/**'
+      - '.github/workflows/kibot.yml'
+  pull_request:
+    paths:
+      - 'hardware/**'
+      - '.github/workflows/kibot.yml'
+
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -15,17 +24,18 @@ jobs:
 
     steps:
     - name: Checkout repo
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       with:
         # So we can run a diff between last 2 changes
         fetch-depth: '0'
 
     - name: Run KiBot
+      working-directory: hardware
       run: |
         kibot -b "nrf52-sensor-tag.kicad_pcb" -vvvv
       
     - name: Upload results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: Automatic_outputs
-        path: Generated
+        path: hardware/Generated

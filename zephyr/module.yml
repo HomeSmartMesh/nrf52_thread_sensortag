@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Makes the board definition in firmware/boards visible to Zephyr.
+name: sensortag
+build:
+  settings:
+    board_root: firmware

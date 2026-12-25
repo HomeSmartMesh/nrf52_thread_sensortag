@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "Sensor Tag {device_id}",
+    "step": {
+      "user": {
+        "title": "Thread Sensor Tag",
+        "description": "Receives reports from Thread Sensor Tags and announces itself as `_sensortag._udp` via mDNS so the sensors can find this Home Assistant instance.",
+        "data": { "port": "UDP port" }
+      },
+      "confirm": {
+        "title": "New Thread Sensor Tag",
+        "description": "Add the sensor tag with device ID `{device_id}`?",
+        "data": { "name": "Name" }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "port": "UDP port",
+          "offline_intervals": "Unavailable after N missed reports",
+          "low_battery_percent": "Low battery below (%)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": { "name": "Battery voltage" },
+      "tx_errors": { "name": "Transmission errors" },
+      "lost_packets": { "name": "Lost reports" },
+      "last_seen": { "name": "Last seen" },
+      "reset_reason": {
+        "name": "Reset reason",
+        "state": {
+          "power_on": "Power-on / brownout",
+          "pin": "Reset pin",
+          "watchdog": "Watchdog",
+          "soft": "Software reset",
+          "lockup": "CPU lockup",
+          "wakeup": "Wake-up from System OFF",
+          "debug": "Debugger",
+          "unknown": "Unknown"
+        }
+      }
+    }
+  }
+}

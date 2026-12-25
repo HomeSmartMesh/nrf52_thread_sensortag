@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "Sensor Tag {device_id}",
+    "step": {
+      "user": {
+        "title": "Thread Sensor Tag",
+        "description": "Empfängt Messwerte von Thread Sensor Tags und kündigt sich per mDNS als `_sensortag._udp` an, damit die Sensoren diese Home-Assistant-Instanz finden.",
+        "data": { "port": "UDP-Port" }
+      },
+      "confirm": {
+        "title": "Neuer Thread Sensor Tag",
+        "description": "Sensor Tag mit der Geräte-ID `{device_id}` hinzufügen?",
+        "data": { "name": "Name" }
+      }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "port": "UDP-Port",
+          "offline_intervals": "Nicht verfügbar nach N fehlenden Meldungen",
+          "low_battery_percent": "Batterie schwach unter (%)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": { "name": "Batteriespannung" },
+      "tx_errors": { "name": "Übertragungsfehler" },
+      "lost_packets": { "name": "Verlorene Meldungen" },
+      "last_seen": { "name": "Zuletzt gesehen" },
+      "reset_reason": {
+        "name": "Reset-Grund",
+        "state": {
+          "power_on": "Einschalten / Brownout",
+          "pin": "Reset-Pin",
+          "watchdog": "Watchdog",
+          "soft": "Software-Reset",
+          "lockup": "CPU-Lockup",
+          "wakeup": "Aufwachen aus System OFF",
+          "debug": "Debugger",
+          "unknown": "Unbekannt"
+        }
+      }
+    }
+  }
+}

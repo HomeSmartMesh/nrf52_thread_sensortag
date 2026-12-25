@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# West manifest for the Thread Sensor Tag firmware (workspace application, "T2").
+# The repository is cloned as sensortag/ inside the west topdir:
+#
+#   west init -l sensortag --mf firmware/west.yml
+#   west update --narrow -o=--depth=1
+#
+manifest:
+  version: "0.13"
+
+  self:
+    path: sensortag
+
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+
+  projects:
+    - name: nrf
+      remote: ncs
+      repo-path: sdk-nrf
+      revision: v3.4.3
+      import:
+        # Only what an nRF52840 OpenThread application needs.
+        name-allowlist:
+          - nrf
+          - zephyr
+          - cmsis
+          - cmsis_6
+          - hal_nordic
+          - nrfxlib
+          - openthread
+          - mbedtls
+          - oberon-psa-crypto
+          - tf-psa-crypto
+          - picolibc
+          - segger
+          - zcbor
